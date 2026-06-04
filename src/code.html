@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sovereign Protocol Management System - Production Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-secondary-container": "#745c00",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-primary-fixed": "#001b3c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "tertiary-container": "#313435",
+                        "surface-bright": "#fbf9f8",
+                        "inverse-surface": "#303030",
+                        "primary": "#001e40",
+                        "surface-container-high": "#eae8e7",
+                        "secondary-fixed-dim": "#e9c349",
+                        "error": "#ba1a1a",
+                        "tertiary": "#1c1f20",
+                        "surface-container": "#f0eded",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface": "#fbf9f8",
+                        "surface-tint": "#3a5f94",
+                        "primary-fixed": "#d5e3ff",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "on-primary-container": "#799dd6",
+                        "secondary-container": "#fed65b",
+                        "tertiary-fixed": "#e1e3e4",
+                        "surface-container-low": "#f6f3f2",
+                        "background": "#fbf9f8",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "on-surface": "#1b1c1c",
+                        "primary-container": "#003366",
+                        "outline": "#737780",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f3f0f0",
+                        "outline-variant": "#c3c6d1",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a7c8ff",
+                        "secondary": "#735c00",
+                        "on-tertiary-container": "#9a9c9d",
+                        "on-secondary-fixed": "#241a00",
+                        "on-surface-variant": "#43474f",
+                        "primary-fixed-dim": "#a7c8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "label-caps": ["IBM Plex Sans", "sans-serif"],
+                        "display-executive": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-executive": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #745c00 0%, #e9c349 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.05); }
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737780;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden flex h-screen w-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-[280px] flex-shrink-0 bg-surface-container-low border-l border-outline-variant/20 shadow-md py-6 z-40 relative">
+<!-- Brand/Header -->
+<div class="px-6 mb-8 flex flex-col items-center text-center space-y-4">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center p-2 border border-outline-variant/30">
+<img alt="Ministry Seal" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFzKgEVcBjTCToBhsirZ2PQ91nADIW0FjrrZE3_urxxBP8lufEeAbLwYkBSV_Wee8u833521TtmYgUOFsuPmyyRlW77tNUYGwcPNLzRkreIj9q3eQyTcp9kv9RoFL9gXWG5AninPrKUkAfopJxqUlZsEV7JpCbE2Y9_1z3ojqNhfY89BqCIHkAP2UWQRpCEFsg0pZ8zToyUyrxL-5H97ChNHQZuiLrCJyprreEZ0zW83lRrZF9eWDqEtpnTeX3cadm20J7reBxoQ"/>
+</div>
+<div>
+<h1 class="text-body-lg font-headline-md text-primary font-bold">وزارة التضامن الاجتماعي</h1>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">الإدارة العامة للعلاقات العامة والمراسم</p>
+<p class="text-xs text-outline mt-1 font-mono">Protocol Office - Executive Mgmt</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-6 mb-8">
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 flex items-center justify-center space-x-2 space-x-reverse hover:bg-primary-container hover:shadow-md transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-label-caps font-label-caps tracking-wider">New Event / حدث جديد</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center space-x-4 space-x-reverse bg-primary text-on-primary rounded-lg px-4 py-3 shadow-sm mx-2 group transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-caps font-label-caps flex-1">Home / الرئيسية</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">calendar_today</span>
+<span class="text-label-caps font-label-caps flex-1">Events / الفعاليات</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">groups</span>
+<span class="text-label-caps font-label-caps flex-1">Guest Lists / قوائم الضيوف</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">event_seat</span>
+<span class="text-label-caps font-label-caps flex-1">Seating / المقاعد</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">mail</span>
+<span class="text-label-caps font-label-caps flex-1">Invitations / الدعوات</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">badge</span>
+<span class="text-label-caps font-label-caps flex-1">Team / الفريق</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">inventory_2</span>
+<span class="text-label-caps font-label-caps flex-1">Archiving / الأرشيف</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">admin_panel_settings</span>
+<span class="text-label-caps font-label-caps flex-1">Security Console / الأمن</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="px-4 mt-auto pt-4 border-t border-outline-variant/20">
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-tertiary-fixed/30 hover:text-primary rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">help</span>
+<span class="text-label-caps font-label-caps flex-1">Support / الدعم</span>
+</a>
+<a class="flex items-center space-x-4 space-x-reverse text-on-surface-variant hover:bg-error-container/50 hover:text-error rounded-lg px-4 py-3 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">logout</span>
+<span class="text-label-caps font-label-caps flex-1">Sign Out / خروج</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 relative h-full overflow-hidden bg-background">
+<!-- Subtle Pattern Background Overlay -->
+<div class="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#001e40 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- TopNavBar (Simulated for contextual completeness if needed, but per prompt, standard top app bar logic applies) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-4 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex-shrink-0">
+<div class="flex items-center space-x-4 space-x-reverse">
+<!-- Mobile Menu Toggle (Visible only on small screens) -->
+<button class="md:hidden text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-container-high/50 transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center space-x-3 space-x-reverse">
+<div class="h-2.5 w-2.5 rounded-full bg-emerald-500 status-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+<span class="text-label-caps font-label-caps text-emerald-700 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">Production Mode | وضع الإنتاج</span>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 text-body-md font-body-md rounded-full py-2 pr-10 pl-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline/70" placeholder="Search events, guests, protocols... / بحث..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center space-x-2 space-x-reverse">
+<button aria-label="Notifications" class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-1.5 right-2 w-2 h-2 bg-error rounded-full border border-white"></span>
+</button>
+<button aria-label="Settings" class="p-2 text-on-surface-variant hover:bg-surface-container-high/50 rounded-full transition-colors hidden sm:block">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+<div class="w-px h-6 bg-outline-variant/50 mx-2 hidden sm:block"></div>
+<button class="flex items-center space-x-2 space-x-reverse p-1 hover:bg-surface-container-high/50 rounded-full transition-colors border border-transparent hover:border-outline-variant/30 pl-3">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC1l8mQZNh0QUiFvLkMe6fjSg92Y36RSrCjtg0tCVGykqPyxHvU9lnEmidYqvvNpi0Cn1c7rX1OPRiCsWSd3F2cnQ2xh98rjyO0_fw8igsFkJNSwPWrMBkYM6z_tVKTrJML_xdSReZFLYqf8EcH68HvzP-fCM3GM775JvcDffLgTzxX1xqSh2aWqiK5YB1DjmIU6rfgE1GPO4d2k5fepq4IedHTnzWTynva-ov3kz1_tc3_KBSrH35qhyMZ2aCRpcQqiZOQ6oiZg"/>
+<div class="hidden lg:block text-right">
+<p class="text-[13px] font-semibold text-on-surface leading-tight">Ahmed K.</p>
+<p class="text-[11px] text-on-surface-variant leading-tight">Chief of Protocol</p>
+</div>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 z-10 scroll-smooth">
+<div class="max-w-[1440px] mx-auto space-y-8">
+<!-- Hero Section: System Active Status -->
+<section class="glass-panel rounded-xl p-8 border border-outline-variant/40 shadow-sm relative overflow-hidden group">
+<!-- Decorative background element -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors duration-1000"></div>
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative z-10">
+<div>
+<div class="flex items-center space-x-3 space-x-reverse mb-2">
+<span class="material-symbols-outlined text-primary text-[32px]">public</span>
+<h2 class="text-headline-lg font-headline-lg text-primary">Live Operations Active</h2>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Sovereign Protocol Management System is fully operational.</p>
+</div>
+<div class="flex items-center space-x-8 space-x-reverse bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/30 shadow-sm">
+<div class="text-center">
+<p class="text-display-executive font-display-executive text-primary" id="realtime-clock">14:30</p>
+<p class="text-label-caps font-label-caps text-outline uppercase tracking-wider">Local Time</p>
+</div>
+<div class="w-px h-12 bg-outline-variant/50"></div>
+<div class="text-center">
+<p class="text-headline-md font-headline-md text-on-surface">3</p>
+<p class="text-label-caps font-label-caps text-outline uppercase tracking-wider">Active Events</p>
+</div>
+<div class="w-px h-12 bg-outline-variant/50 hidden sm:block"></div>
+<div class="text-center hidden sm:block">
+<p class="text-headline-md font-headline-md text-on-surface">12</p>
+<p class="text-label-caps font-label-caps text-outline uppercase tracking-wider">VIPs Arriving</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Critical Actions Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Action Card 1 -->
+<a class="group relative bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between min-h-[220px] overflow-hidden" href="#">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-primary group-hover:w-2 transition-all"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">add_task</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors transform group-hover:translate-x-1 duration-300">arrow_forward</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Create New Official Event</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Initiate protocol parameters, set security clearance, and build the initial guest list skeleton.</p>
+</div>
+</a>
+<!-- Action Card 2 -->
+<a class="group relative bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between min-h-[220px] overflow-hidden" href="#">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-secondary group-hover:w-2 transition-all"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">view_in_ar</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors transform group-hover:translate-x-1 duration-300">arrow_forward</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Launch 3D Seating Simulator</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Visualize venue layouts, manage VIP placement, and verify sightlines and security zones.</p>
+</div>
+</a>
+<!-- Action Card 3 -->
+<a class="group relative bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between min-h-[220px] overflow-hidden md:col-span-2 lg:col-span-1" href="#">
+<div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMCAwbDhfOHptOCAwTDAgOHoiIHN0cm9rZT0iIzAwMGU0MCIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==')] pointer-events-none"></div>
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-surface-tint group-hover:w-2 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center text-surface-tint">
+<span class="material-symbols-outlined text-[28px]">radar</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-surface-tint transition-colors transform group-hover:translate-x-1 duration-300">arrow_forward</span>
+</div>
+<div class="relative z-10">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Monitor Field Operations</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Real-time tracking of protocol teams, motorcades, and VIP arrival coordination.</p>
+</div>
+</a>
+</section>
+<!-- Check-in & Security Hub -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Readiness Checklist -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/20">
+<div class="flex items-center space-x-3 space-x-reverse">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">System Readiness &amp; Security Audit</h3>
+</div>
+<button class="text-label-caps font-label-caps text-primary hover:text-primary-container px-3 py-1 rounded border border-primary/20 hover:bg-primary/5 transition-colors">Run Full Audit</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Checklist Item -->
+<div class="flex items-center p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center ml-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold text-on-surface">End-to-End Encryption</p>
+<p class="text-xs text-on-surface-variant">Active across all channels</p>
+</div>
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+<!-- Checklist Item -->
+<div class="flex items-center p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center ml-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold text-on-surface">Database Sync</p>
+<p class="text-xs text-on-surface-variant">Last sync: 2 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+<!-- Checklist Item -->
+<div class="flex items-center p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center ml-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">satellite_alt</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold text-on-surface">GPS &amp; Motorcade Tracking</p>
+<p class="text-xs text-on-surface-variant">Signal strength: Strong</p>
+</div>
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+</div>
+<!-- Checklist Item (Warning State) -->
+<div class="flex items-center p-3 rounded-lg bg-secondary-fixed/20 border border-secondary/30">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center ml-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">router</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-semibold text-on-surface">Field Comms Relay</p>
+<p class="text-xs text-on-surface-variant">Zone B experiencing latency</p>
+</div>
+<span class="material-symbols-outlined text-secondary">warning</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Briefs / Notifications -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-outline-variant/20">
+<h3 class="text-body-lg font-headline-md text-on-surface">Protocol Alerts</h3>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full">2 New</span>
+</div>
+<div class="flex-1 space-y-4 overflow-y-auto">
+<!-- Alert Item -->
+<div class="flex items-start space-x-3 space-x-reverse relative pl-2">
+<div class="absolute right-[-8px] top-2 w-1.5 h-1.5 rounded-full bg-error"></div>
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">flight_land</span>
+</div>
+<div>
+<p class="text-[14px] font-semibold text-on-surface leading-tight">Delegation Arrival Update</p>
+<p class="text-[12px] text-on-surface-variant mt-1">Flight AF102 delayed by 45 mins. Adjusting motorcade schedule.</p>
+<p class="text-[10px] text-outline mt-1 font-mono">10 mins ago</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex items-start space-x-3 space-x-reverse relative pl-2">
+<div class="absolute right-[-8px] top-2 w-1.5 h-1.5 rounded-full bg-primary"></div>
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+</div>
+<div>
+<p class="text-[14px] font-semibold text-on-surface leading-tight">VIP Clearance Required</p>
+<p class="text-[12px] text-on-surface-variant mt-1">3 late additions to Gala Dinner require immediate background check.</p>
+<p class="text-[10px] text-outline mt-1 font-mono">1 hour ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-label-caps font-label-caps text-on-surface-variant border border-outline-variant/30 rounded hover:bg-surface-container-low transition-colors">View All Logs</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+        // Simple real-time clock script
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('realtime-clock').textContent = `${hours}:${minutes}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body></html>

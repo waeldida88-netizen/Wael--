@@ -1,0 +1,12 @@
+{
+  "name": "Remix: Sovereign Protocol Management",
+  "description": "مركز تصدير الكود البرمجي المتكامل، وتكامل الأنظمة، وإعدادات النشر على الخوادم الحكومية للنظام السيادي للمراسم.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "Code": {
+      "title": "Sovereign Code Blueprint",
+      "description": "Represents custom generated codes for the sovereign protocol management system.",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The exact code content representing MongoDB connection, Tailwind theme, or HTML layout."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The server-validated update timestamp."
+        }
+      },
+      "required": ["content", "updatedAt"]
+    },
+    "ChecklistItem": {
+      "title": "Checklist Item",
+      "description": "Represents a deployment readiness validation item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique key identifier."
+        },
+        "label": {
+          "type": "string",
+          "description": "Readable label of the step."
+        },
+        "desc": {
+          "type": "string",
+          "description": "Detailed explanation of the step."
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Completion state."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of update."
+        }
+      },
+      "required": ["id", "label", "desc", "checked"]
+    },
+    "ServerStatus": {
+      "title": "Server Status",
+      "description": "Holds target sovereign deployment server information.",
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "High-security datacenter location"
+        },
+        "uptime": {
+          "type": "string",
+          "description": "Expected server availability speed"
+        },
+        "activeServerIndex": {
+          "type": "integer",
+          "description": "Server index selector mapping"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of modification."
+        }
+      },
+      "required": ["location", "uptime", "activeServerIndex"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "An audit log entry capturing secure deployment portal actions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique log entry identifier."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Readable string time format."
+        },
+        "text": {
+          "type": "string",
+          "description": "Audited text of the action."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["success", "info", "error", "warning"],
+          "description": "The category level status of the log."
+        }
+      },
+      "required": ["id", "timestamp", "text", "type"]
+    },
+    "TeamProtocolError": {
+      "title": "Team Protocol Error",
+      "description": "Represents field/protocol errors committed by team members.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the error."
+        },
+        "memberName": {
+          "type": "string",
+          "description": "Name of the team member."
+        },
+        "role": {
+          "type": "string",
+          "description": "The specific team role of the member."
+        },
+        "errorType": {
+          "type": "string",
+          "enum": ["critical", "warning", "minor"],
+          "description": "The severity level of the protocol deviation."
+        },
+        "errorDescription": {
+          "type": "string",
+          "description": "Detail of the protocol mistake/error."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Readable timestamp of when it was reported."
+        },
+        "location": {
+          "type": "string",
+          "description": "Geographic location of the error."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Whether the error has been addressed or resolved."
+        }
+      },
+      "required": ["id", "memberName", "role", "errorType", "errorDescription", "timestamp", "location", "resolved"]
+    },
+    "ActiveStream": {
+      "title": "Active Surveillance Stream",
+      "description": "Represents real-time telemetry, geolocation and base64 video frame feeds from active field team members.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique stream identifier linked to client session."
+        },
+        "memberName": {
+          "type": "string",
+          "description": "Display name of the team member."
+        },
+        "role": {
+          "type": "string",
+          "description": "The tactical role played by the member."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Active transmission flag."
+        },
+        "lastSeen": {
+          "type": "string",
+          "description": "Readable delay or delay label."
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["mobile", "desktop"],
+          "description": "The broadcasting client device category."
+        },
+        "micLevel": {
+          "type": "integer",
+          "description": "Audio amplitude indicator (0-100)."
+        },
+        "base64Frame": {
+          "type": "string",
+          "description": "Base64 encoded block of JPEG video stream canvas capture."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Optional coordinate latitude for real-time geolocation mapping."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Optional coordinate longitude for real-time geolocation mapping."
+        },
+        "signalStrength": {
+          "type": "integer",
+          "description": "Optional signal connection strength level (0-100)."
+        }
+      },
+      "required": ["id", "memberName", "role", "isActive", "lastSeen", "deviceType", "micLevel"]
+    }
+  },
+  "firestore": {
+    "/codes/{codeId}": {
+      "schema": "Code",
+      "description": "Stores the dynamic code specifications generated or managed within the sovereign editor workspace."
+    },
+    "/checklist/{checklistId}": {
+      "schema": "ChecklistItem",
+      "description": "Deployment checklist item records and user-triggered states."
+    },
+    "/serverStatus/main": {
+      "schema": "ServerStatus",
+      "description": "Target server datacenter parameters."
+    },
+    "/logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Console event audit trail for sovereign security tracking."
+    },
+    "/protocol_errors/{errorId}": {
+      "schema": "TeamProtocolError",
+      "description": "Log of field protocol issues and compliance statuses for Saudi Sovereign Protocol Teams."
+    },
+    "/active_streams/{streamId}": {
+      "schema": "ActiveStream",
+      "description": "Live surveillance stream entries with tactical metadata, media logs, and team geography trackers."
+    }
+  }
+}

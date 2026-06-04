@@ -1,0 +1,167 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (Pillar 8 part & Pillar 4 / zero-trust)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 1. Validation for Codes
+    function isValidCode(data) {
+      return data.keys().hasAll(['content', 'updatedAt']) 
+        && data.keys().size() == 2
+        && data.content is string
+        && data.content.size() <= 100000
+        && data.updatedAt == request.time;
+    }
+
+    // 2. Validation for Checklist items
+    function isValidChecklistItem(data) {
+      return data.keys().hasAll(['id', 'label', 'desc', 'checked', 'updatedAt'])
+        && data.keys().size() == 5
+        && data.id is string
+        && data.id.size() <= 100
+        && data.label is string
+        && data.label.size() <= 200
+        && data.desc is string
+        && data.desc.size() <= 500
+        && data.checked is bool
+        && data.updatedAt == request.time;
+    }
+
+    // 3. Validation for Server Status
+    function isValidServerStatus(data) {
+      return data.keys().hasAll(['location', 'uptime', 'activeServerIndex', 'updatedAt'])
+        && data.keys().size() == 4
+        && data.location is string
+        && data.location.size() <= 100
+        && data.uptime is string
+        && data.uptime.size() <= 50
+        && data.activeServerIndex is int
+        && data.updatedAt == request.time;
+    }
+
+    // 4. Validation for AuditLog entries
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'timestamp', 'text', 'type', 'createdAt'])
+        && data.keys().size() == 5
+        && data.id is string
+        && data.id.size() <= 128
+        && data.timestamp is string
+        && data.timestamp.size() <= 100
+        && data.text is string
+        && data.text.size() <= 1000
+        && (data.type == 'success' || data.type == 'info' || data.type == 'error' || data.type == 'warning')
+        && data.createdAt == request.time;
+    }
+
+    // 5. Validation for TeamProtocolError entries
+    function isValidTeamProtocolError(data) {
+      return data.keys().hasAll(['id', 'memberName', 'role', 'errorType', 'errorDescription', 'timestamp', 'location', 'resolved', 'createdAt'])
+        && data.id is string
+        && data.id.size() <= 128
+        && data.memberName is string
+        && data.memberName.size() <= 200
+        && data.role is string
+        && data.role.size() <= 200
+        && (data.errorType == 'critical' || data.errorType == 'warning' || data.errorType == 'minor')
+        && data.errorDescription is string
+        && data.errorDescription.size() <= 2000
+        && data.timestamp is string
+        && data.timestamp.size() <= 100
+        && data.location is string
+        && data.location.size() <= 100
+        && data.resolved is bool;
+    }
+
+    // 6. Validation for ActiveStream
+    function isValidActiveStream(data) {
+      return data.keys().hasAll(['id', 'memberName', 'role', 'isActive', 'lastSeen', 'deviceType', 'micLevel', 'updatedAt'])
+        && data.id is string
+        && data.id.size() <= 128
+        && data.memberName is string
+        && data.memberName.size() <= 200
+        && data.role is string
+        && data.role.size() <= 200
+        && data.isActive is bool
+        && data.lastSeen is string
+        && data.lastSeen.size() <= 100
+        && (data.deviceType == 'mobile' || data.deviceType == 'desktop')
+        && data.micLevel is int
+        && (!data.keys().hasAny(['base64Frame']) || data.base64Frame is string)
+        && (!data.keys().hasAny(['lat']) || data.lat is number)
+        && (!data.keys().hasAny(['lng']) || data.lng is number)
+        && (!data.keys().hasAny(['signalStrength']) || data.signalStrength is int)
+        && data.updatedAt == request.time;
+    }
+
+    // Rules for individual collections
+    match /codes/{codeId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidCode(incoming()) && isValidId(codeId);
+      allow update: if isSignedIn() && isValidCode(incoming()) && isValidId(codeId) 
+                     && incoming().content != existing().content; // Allow updates only if changing content
+      allow delete: if isSignedIn();
+    }
+
+    match /checklist/{checklistId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidChecklistItem(incoming()) && isValidId(checklistId);
+      allow update: if isSignedIn() && isValidChecklistItem(incoming()) && isValidId(checklistId)
+                     && (incoming().diff(existing()).affectedKeys().hasOnly(['checked', 'updatedAt'])); // Restricted updates (Pillar 4 Tiered identity / state)
+      allow delete: if isSignedIn();
+    }
+
+    match /serverStatus/{serverStatusId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidServerStatus(incoming()) && isValidId(serverStatusId);
+      allow update: if isSignedIn() && isValidServerStatus(incoming()) && isValidId(serverStatusId)
+                     && (incoming().diff(existing()).affectedKeys().hasOnly(['location', 'uptime', 'activeServerIndex', 'updatedAt']));
+      allow delete: if isSignedIn();
+    }
+
+    match /logs/{logId} {
+      allow read: if true;
+      // Audit logs are append-only (PII Guard, Security audit)
+      allow create: if isSignedIn() && isValidAuditLog(incoming()) && isValidId(logId);
+      allow update, delete: if false;
+    }
+
+    match /protocol_errors/{errorId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidTeamProtocolError(incoming()) && isValidId(errorId)
+                     && incoming().keys().size() == 9
+                     && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidTeamProtocolError(incoming()) && isValidId(errorId)
+                     && incoming().keys().size() == 10
+                     && incoming().createdAt == existing().createdAt
+                     && incoming().updatedAt == request.time
+                     && incoming().diff(existing()).affectedKeys().hasOnly(['resolved', 'updatedAt']);
+      allow delete: if isSignedIn();
+    }
+
+    match /active_streams/{streamId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidActiveStream(incoming()) && isValidId(streamId);
+      allow delete: if isSignedIn();
+    }
+  }
+}
